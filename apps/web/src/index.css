@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white text-text font-sans antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 font-semibold text-sm rounded-btn transition-colors duration-200 disabled:bg-disabled disabled:text-disabled-text disabled:cursor-not-allowed;
+    height: 52px;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white active:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-text active:opacity-90;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-primary border-2 border-primary active:bg-primary active:text-white;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-4 text-sm font-normal rounded-input border border-border bg-white text-text outline-none transition-colors duration-200;
+    height: 52px;
+  }
+  .input:focus {
+    @apply border-primary border-2;
+  }
+  .input-error {
+    @apply border-error border-2;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-card p-5;
+  }
+
+  /* ── Progress ── */
+  .progress-bg {
+    @apply h-2 w-full rounded-full bg-disabled overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-primary transition-all duration-500 ease-out;
+  }
+}
+
+/* ── Safe Area ── */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Scrollbar (minimal) ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
